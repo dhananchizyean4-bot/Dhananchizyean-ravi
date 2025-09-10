@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0077cc;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #0077cc;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #0077cc;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    .bus-list, .ticket {
+      margin-top: 20px;
+    }
+    .bus {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .bus h3 {
+      margin: 0 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Online Bus Booking</h1>
+  </header>
+  
+  <div class="container" id="search-section">
+    <h2>Search Buses</h2>
+    <label for="from">From</label>
+    <input type="text" id="from" placeholder="Enter starting city">
+
+    <label for="to">To</label>
+    <input type="text" id="to" placeholder="Enter destination city">
+
+    <label for="date">Date</label>
+    <input type="date" id="date">
+
+    <button onclick="searchBuses()">Search</button>
+  </div>
+
+  <div class="container bus-list" id="bus-list" style="display:none;">
+    <h2>Available Buses</h2>
+    <div id="buses"></div>
+  </div>
+
+  <div class="container" id="booking-section" style="display:none;">
+    <h2>Passenger Details</h2>
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+    <label>Age</label>
+    <input type="number" id="age" placeholder="Enter your age">
+    <label>Seats</label>
+    <input type="number" id="seats" placeholder="Number of seats">
+
+    <button onclick="confirmBooking()">Confirm Booking</button>
+  </div>
+
+  <div class="container ticket" id="ticket-section" style="display:none;">
+    <h2>Booking Confirmed 🎉</h2>
+    <p id="ticket-details"></p>
+  </div>
+
+  <script>
+    const busData = [
+      {id:1, name:"Express Travels", time:"08:00 AM", price:500},
+      {id:2, name:"City Bus Lines", time:"10:30 AM", price:450},
+      {id:3, name:"Luxury Bus Service", time:"06:00 PM", price:700}
+    ];
+    let selectedBus = null;
+
+    function searchBuses(){
+      document.getElementById("bus-list").style.display="block";
+      const busesDiv = document.getElementById("buses");
+      busesDiv.innerHTML = "";
+      busData.forEach(bus=>{
+        busesDiv.innerHTML += `
+          <div class="bus">
+            <h3>${bus.name}</h3>
+            <p>Departure: ${bus.time}</p>
+            <p>Price: ₹${bus.price}</p>
+            <button onclick="bookBus(${bus.id})">Book Now</button>
+          </div>
+        `;
+      });
+    }
+
+    function bookBus(id){
+      selectedBus = busData.find(b=>b.id===id);
+      document.getElementById("booking-section").style.display="block";
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function confirmBooking(){
+      const name = document.getElementById("name").value;
+      const age = document.getElementById("age").value;
+      const seats = document.getElementById("seats").value;
+      if(!name || !age || !seats){
+        alert("Please fill all details!");
+        return;
+      }
+      const total = selectedBus.price * seats;
+      document.getElementById("ticket-section").style.display="block";
+      document.getElementById("ticket-details").innerHTML = `
+        <b>Passenger:</b> ${name} (Age: ${age})<br>
+        <b>Bus:</b> ${selectedBus.name}<br>
+        <b>Departure:</b> ${selectedBus.time}<br>
+        <b>Seats:</b> ${seats}<br>
+        <b>Total Price:</b> ₹${total}
+      `;
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+  </script>
+</body>
+</html>
